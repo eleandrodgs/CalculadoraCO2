@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de emissão de CO₂</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="header">
+        <h1 class="header__title">🍃 Calculadora de emissão de CO₂</h1>
+        <p class="header__subtitle">Calcule a quantidade de dióxido de carbono emitida em suas viagens e descubra como contribuir para um planeta mais sustentável.</p>
+    </header>
+
+    <main class="main">
+        <form id="calculator-form" class="calculator__form">
+            <div class="calculator__field">
+                <label for="origin" class="calculator__label">Origem</label>
+                <input 
+                    type="text" 
+                    id="origin" 
+                    class="calculator__input" 
+                    placeholder="Digite uma cidade"
+                    list="cities-list"
+                    required
+                >
+                <datalist id="cities-list"></datalist>
+            </div>
+
+            <div class="calculator__field">
+                <label for="destination" class="calculator__label">Destino</label>
+                <input 
+                    type="text" 
+                    id="destination" 
+                    class="calculator__input" 
+                    placeholder="Digite uma cidade"
+                    list="cities-list"
+                    required
+                >
+            </div>
+
+            <div class="calculator__field">
+                <label for="distance" class="calculator__label">Distância (km)</label>
+                <input 
+                    type="number" 
+                    id="distance" 
+                    class="calculator__input" 
+                    readonly
+                    min="0"
+                >
+                <small class="calculator__helper">A distância será preenchida automaticamente</small>
+            </div>
+
+            <div class="calculator__checkbox-group">
+                <label for="manual-distance" class="calculator__checkbox-label">
+                    <input 
+                        type="checkbox" 
+                        id="manual-distance" 
+                        class="calculator__checkbox"
+                    >
+                    <span>Inserir distância manualmente</span>
+                </label>
+            </div>
+
+            <fieldset class="calculator__fieldset">
+                <legend class="calculator__legend">Modo de Transporte</legend>
+                <div class="calculator__transport-grid">
+                    <label class="calculator__transport-option">
+                        <input 
+                            type="radio" 
+                            name="transport" 
+                            value="bicycle" 
+                            class="calculator__radio"
+                        >
+                        <span class="calculator__transport-content">
+                            <span class="calculator__transport-emoji">🚴</span>
+                            <span class="calculator__transport-text">Bicicleta</span>
+                        </span>
+                    </label>
+
+                    <label class="calculator__transport-option">
+                        <input 
+                            type="radio" 
+                            name="transport" 
+                            value="car" 
+                            class="calculator__radio"
+                            checked
+                        >
+                        <span class="calculator__transport-content">
+                            <span class="calculator__transport-emoji">🚗</span>
+                            <span class="calculator__transport-text">Carro</span>
+                        </span>
+                    </label>
+
+                    <label class="calculator__transport-option">
+                        <input 
+                            type="radio" 
+                            name="transport" 
+                            value="bus" 
+                            class="calculator__radio"
+                        >
+                        <span class="calculator__transport-content">
+                            <span class="calculator__transport-emoji">🚌</span>
+                            <span class="calculator__transport-text">Ônibus</span>
+                        </span>
+                    </label>
+
+                    <label class="calculator__transport-option">
+                        <input 
+                            type="radio" 
+                            name="transport" 
+                            value="truck" 
+                            class="calculator__radio"
+                        >
+                        <span class="calculator__transport-content">
+                            <span class="calculator__transport-emoji">🚚</span>
+                            <span class="calculator__transport-text">Caminhão</span>
+                        </span>
+                    </label>
+                </div>
+            </fieldset>
+
+            <button type="submit" class="calculator__button">Calcular Emissão</button>
+        </form>
+
+        <section id="results" class="results hidden">
+            <div id="results-content" class="results__content"></div>
+        </section>
+
+        <section id="comparison" class="comparison hidden">
+            <div id="comparison-content" class="comparison__content"></div>
+        </section>
+
+        <section id="carbon-credits" class="carbon-credits hidden">
+            <div id="carbon-credits-content" class="carbon-credits__content"></div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p class="footer__credit">Desenvolvido por Eleandro para a DIO | Projeto GitHub Copilot</p>
+    </footer>
+
+    <script src="js/routes-data.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/calculator.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
